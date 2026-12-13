@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-default-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>{{APP_TITLE_EN}} — {{TAGLINE_SHORT_EN}}</title>
+<meta name="description" content="{{META_DESCRIPTION_RU}} {{META_DESCRIPTION_EN}}">
+<meta name="keywords" content="{{SEO_KEYWORDS_RU}}, {{SEO_KEYWORDS_EN}}">
+<meta name="author" content="{{AUTHOR_NAME}}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{SITE_URL}}">
+<meta name="theme-color" content="#0b0d14">
+<meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="ru" href="{{SITE_URL}}">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}">
+<link rel="alternate" hreflang="x-default" href="{{SITE_URL}}">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{APP_TITLE_EN}}">
+<meta property="og:title" content="{{APP_TITLE_EN}} — {{TAGLINE_SHORT_EN}}">
+<meta property="og:description" content="{{META_DESCRIPTION_EN}}">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{SITE_URL}}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{APP_TITLE_EN}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION_EN}}">
+<meta name="twitter:image" content="{{SITE_URL}}og-image.png">
+<!-- TODO: replace favicon - keep this circle+letter SVG data-URI pattern, swap fill color to {{ACCENT_COLOR}} and the letter to your app's initial -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23{{ACCENT_COLOR_HEX_NO_HASH}}'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial'%3E{{APP_INITIAL}}%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "{{APP_TITLE_RU}}",
+  "url": "{{SITE_URL}}",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Web",
+  "inLanguage": ["ru", "en"],
+  "description": "{{JSONLD_DESCRIPTION_RU}}",
+  "author": { "@type": "Person", "name": "{{AUTHOR_NAME}}", "url": "{{AUTHOR_URL}}" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20260711b">
+<!-- TODO: FAQPage JSON-LD - write 4-6 genuine Q&A pairs about YOUR universe (watch/reading order,
+     how the timeline works, how characters connect, what universes/continuities exist).
+     This is real, valuable SEO content, not boilerplate - the Marvel project's questions
+     were things people actually search for. Write equivalents for the new franchise. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"{{FAQ_Q1_RU}}","acceptedAnswer":{"@type":"Answer","text":"{{FAQ_A1_RU}}"}},
+    {"@type":"Question","name":"{{FAQ_Q2_RU}}","acceptedAnswer":{"@type":"Answer","text":"{{FAQ_A2_RU}}"}},
+    {"@type":"Question","name":"{{FAQ_Q3_RU}}","acceptedAnswer":{"@type":"Answer","text":"{{FAQ_A3_RU}}"}},
+    {"@type":"Question","name":"{{FAQ_Q4_RU}}","acceptedAnswer":{"@type":"Answer","text":"{{FAQ_A4_RU}}"}}
+  ]
+}
+</script>
+<!-- TODO: Analytics (OPTIONAL - ask the user before adding, see references/deploy.md).
+     If wanted, paste the Microsoft Clarity and/or Yandex.Metrika snippets from deploy.md here,
+     with real project/counter IDs. Skip entirely if the user doesn't want visitor tracking. -->
+</head>
+<body>
+<!-- TODO: SEO content sections - write real, useful on-page copy about the new universe
+     in both languages (h1/h2 + paragraphs covering: what the map shows, watch/reading order,
+     character connections, universes/continuities). Mirror the structure below but write
+     genuine content for the new franchise, not filler. This is crawlable text content search
+     engines index, separate from the JS-rendered app below it. -->
+<section class="seo-content" aria-hidden="false">
+  <h1>{{SEO_H1_RU}}</h1>
+  <p>{{SEO_INTRO_PARAGRAPH_RU}}</p>
+  <h2>{{SEO_H2_TIMELINE_RU}}</h2>
+  <p>{{SEO_TIMELINE_PARAGRAPH_RU}}</p>
+  <h2>{{SEO_H2_CATALOGUE_RU}}</h2>
+  <p>{{SEO_CATALOGUE_PARAGRAPH_RU}}</p>
+  <h2>{{SEO_H2_RELATIONSHIPS_RU}}</h2>
+  <p>{{SEO_RELATIONSHIPS_PARAGRAPH_RU}}</p>
+  <h2>{{SEO_H2_UNIVERSES_RU}}</h2>
+  <p>{{SEO_UNIVERSES_PARAGRAPH_RU}}</p>
+</section>
+<section class="seo-content" aria-hidden="false" lang="en">
+  <h2>{{SEO_H1_EN}}</h2>
+  <p>{{SEO_INTRO_PARAGRAPH_EN}}</p>
+  <p>{{SEO_SECONDARY_PARAGRAPH_EN}}</p>
+</section>
+<div id="app">
+  <svg id="graph"></svg>
+  <div id="topbar">
+    <div id="title-box">{{APP_TITLE_RU}}<span id="stats"></span></div>
+    <div id="mode-switch"><button data-mode="characters" class="active"></button><button data-mode="stories"></button><button data-mode="comics"></button></div>
+    <div id="story-layout-switch"><button data-slayout="phase" class="active"></button><button data-slayout="chrono"></button></div>
+    <div id="char-layout-switch"><button data-clayout="force" class="active"></button><button data-clayout="universe"></button></div><div id="comic-layout-switch"><button data-klayout="lines" class="active"></button><button data-klayout="chrono"></button></div>
+    <div id="lang-wrap"><select id="lang-select" aria-label="Language / Язык"><option value="en">EN · English</option><option value="ru">RU · Русский</option></select></div>
+    <div id="search-wrap"><svg class="ic search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="search" autocomplete="off" role="searchbox" aria-label="Поиск по карте"><div id="search-results"></div></div>
+    <button id="filters-toggle"></button>
+  </div>
+  <div id="filters"></div>
+  <div id="detail">
+    <button id="detail-close" aria-label="Закрыть карточку"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <img id="detail-img" alt="" style="display:none" onerror="this.style.display='none'; this.removeAttribute('src');">
+    <div id="detail-body-wrap"><div id="detail-body"></div></div>
+  </div>
+  <div id="path-banner"></div>
+  <div id="hint"></div>
+  <div id="contact"><button id="credits-btn" aria-label="О проекте"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>О проекте</button><a class="contact-mail" href="mailto:{{AUTHOR_EMAIL}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{{AUTHOR_EMAIL}}</a></div>
+  <div id="credits-overlay">
+    <div id="credits-card">
+      <button class="cc-close" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <h2 id="cr-h-title">{{APP_TITLE_RU}}</h2>
+      <div class="sub" id="cr-tagline">{{TAGLINE_RU}}</div>
+      <div id="cr-body">
+        <h4 id="cr-h-about">О проекте</h4>
+        <div id="cr-about">{{ABOUT_TEXT_RU}}</div>
+        <h4 id="cr-h-author">Автор</h4>
+        <div id="cr-author"><b>{{AUTHOR_NAME}}</b> — идея, сбор и выверка данных, дизайн.</div>
+        <div id="cr-links" style="margin-top:6px">
+          <a href="{{AUTHOR_URL}}" target="_blank" rel="noopener">{{AUTHOR_URL_LABEL}}</a> ·
+          <a href="{{AUTHOR_GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="{{AUTHOR_TELEGRAM_URL}}" target="_blank" rel="noopener">Telegram</a> ·
+          <a href="mailto:{{AUTHOR_EMAIL}}">Email</a>
+        </div>
+        <h4 id="cr-h-tech">Технологии</h4>
+        <div id="cr-tech">HTML + ванильный JavaScript · визуализация графа на D3.js v7 (force-simulation, zoom, drag) · SVG · CSS-переменные · иконки Feather · собрано и запрограммировано с помощью Claude (Claude Cowork от Anthropic) — оставить эту строку как есть, это честная атрибуция инструмента.</div>
+        <h4 id="cr-h-data">Данные и изображения</h4>
+        <!-- TODO: link the actual source wikis used for data collection, same pattern as the Marvel example -->
+        <div id="cr-data">{{DATA_SOURCE_LINKS_RU}}</div>
+        <h4 id="cr-h-contact">Связь</h4>
+        <div><a href="mailto:{{AUTHOR_EMAIL}}">{{AUTHOR_EMAIL}}</a></div>
+        <div class="sub" id="cr-legal" style="margin-top:16px">{{LEGAL_DISCLAIMER_RU}}</div>
+      </div>
+    </div>
+  </div>
+  <!-- mobile controls (hidden on desktop) -->
+  <div id="m-top">
+    <button id="m-search-btn" aria-label="Поиск / Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button id="m-credits-btn" aria-label="О проекте / About"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+  </div>
+  <div id="m-backdrop"></div>
+  <!-- single, unified bottom sheet used for search / filters / detail / about on mobile —
+       replaces four previously-separate sheet implementations that each had their own
+       z-index and positioning and kept drifting out of sync with one another. -->
+  <div id="m-sheet" class="m-sheet">
+    <button class="m-sheet-close" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <img id="m-sheet-img" alt="" style="display:none" onerror="this.style.display='none'; this.removeAttribute('src');">
+    <div class="m-sheet-title" id="m-sheet-title"></div>
+    <div id="m-sheet-body"></div>
+  </div>
+  <div id="m-sublayout"></div>
+  <nav id="m-tabbar">
+    <button data-tab="characters" class="active"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-tab-label="characters">Персонажи</span></button>
+    <button data-tab="stories"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg><span data-tab-label="stories">Истории</span></button>
+    <button data-tab="comics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-tab-label="comics">Комиксы</span></button>
+    <button data-tab="filters"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-tab-label="filters">Фильтры</span></button>
+  </nav>
+</div>
+
+<script src="data.part1.js"></script>
+<script src="data.part2.js"></script>
+<script src="data.part3.js"></script>
+<script src="data.part4.js"></script>
+<script src="data.part5.js"></script>
+<script src="data.part6.js"></script>
+<script src="data.part7.js"></script>
+<script src="data.part8.js"></script>
+<script src="data.loader.js"></script>
+<script src="app.js?v=20260711b"></script>
+
+</body>
+</html>
