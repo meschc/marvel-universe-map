@@ -85,6 +85,12 @@ DATA.comics.nodes      // { id, title, title_ru, line, date, cover, tie_in, tie_
 
 Части нарезаны в произвольных местах, поэтому руками их не правлю — читает и пишет их `scripts/data-io.js`. Чтобы добавить персонажа: узел и хотя бы одна связь через `readData()` / `writeData()`, затем `node scripts/fetch-images.js` (картинка), `node scripts/build-layout.js` (позиции на графе) и `node scripts/validate-data.js` (битые ссылки, дубли, острова, пропавшие картинки).
 
+## 🧩 Карта своей вселенной
+
+В папке [`skills/universe-map-builder`](skills/universe-map-builder) лежит скилл для Claude. Он собирает такое же приложение по любой вселенной: «Звёздные войны», «Дюна», Warhammer, «Гарри Поттер», игра или мифология. Внутри шаблоны этого проекта, схема данных и все исправления мобильной версии, найденные на настоящих телефонах.
+
+Скопируйте папку в `~/.claude/skills/` для Claude Code или упакуйте в zip и загрузите в claude.ai: «Настройки → Возможности → Навыки». Потом попросите Claude: «сделай карту как Marvel Multiverse Map, только по „Звёздным войнам“».
+
 ## 🤝 Вклад
 
 Я рад правкам — новые персонажи, связи, тайтлы и исправления. Откройте pull request или заведите issue по готовому шаблону в [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE). Изменения данных затрагивают `data.part*.js` (плюс `layout.js` и картинки), а `scripts/validate-data.js` их проверяет.

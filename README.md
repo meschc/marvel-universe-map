@@ -85,6 +85,12 @@ DATA.comics.nodes      // { id, title, title_ru, line, date, cover, tie_in, tie_
 
 The chunks are cut at arbitrary offsets, so I never edit them by hand — `scripts/data-io.js` reads and writes them. To add a character: add the node and at least one edge through `readData()` / `writeData()`, then run `node scripts/fetch-images.js` (picture), `node scripts/build-layout.js` (graph positions) and `node scripts/validate-data.js` (checks for broken links, duplicates, islands, missing images).
 
+## 🧩 Build a map of your own universe
+
+The [`skills/universe-map-builder`](skills/universe-map-builder) folder is a Claude skill that builds the same app for any universe: Star Wars, Dune, Warhammer, Harry Potter, a game or a mythology. It carries this project's templates, data schema and every mobile fix found on real devices.
+
+To use it, copy the folder to `~/.claude/skills/` for Claude Code, or zip it and upload it in claude.ai under Settings → Capabilities → Skills. Then ask Claude: “make a map like Marvel Multiverse Map, but for Star Wars”.
+
 ## 🤝 Contributing
 
 I welcome contributions — new characters, connections, titles or fixes. Open a pull request, or file an issue with one of the ready-made templates in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE). Data changes touch `data.part*.js` (plus `layout.js` and images), and `scripts/validate-data.js` checks them.
